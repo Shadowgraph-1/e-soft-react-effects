@@ -1,5 +1,4 @@
 import Sidebar from "../layout/Sidebar";
-import SpecialDeal from "../features/promo/SpecialDeal";
 import ProductSort from "../features/catalog/ProductSort";
 import ProductGrid from "../features/catalog/ProductGrid";
 import { PRODUCTS } from "../../data/products";
@@ -55,9 +54,6 @@ function TvListing() {
               setDraftMaxPrice={setDraftMaxPrice}
               setDraftMinPrice={setDraftMinPrice}
             />
-            <div className="mt-4">
-              <SpecialDeal />
-            </div>
           </aside>
           <div className="min-w-0 flex-1">
             <ProductSort
