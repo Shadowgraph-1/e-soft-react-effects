@@ -1,9 +1,13 @@
 import { ShoppingCart, User } from "lucide-react";
+import { useState } from "react";
 import Button from "../components/ui/Button";
+import Modal from "../components/ui/Modal";
 import { useAppState } from "../context/AppStateContext";
 
 function Header() {
   const { pageType, setPageType, cart } = useAppState();
+ 
+  const [infoOpen, setInfoOpen] = useState(false);
 
   const currentPage = pageType;
 
@@ -46,6 +50,13 @@ function Header() {
         <div className="flex items-center gap-3">
           <Button
             type="button"
+            className="cursor-pointer text-sm text-neutral-700 underline-offset-2 hover:underline"
+            onClick={() => setInfoOpen(true)}
+          >
+            О магазине
+          </Button>
+          <Button
+            type="button"
             className="relative cursor-pointer p-0.5"
             aria-label={`Cart${cartItemCount > 0 ? `, ${cartItemCount} items` : ""}`}
             onClick={() => setPageType("cart")}
@@ -67,6 +78,17 @@ function Header() {
           </Button>
         </div>
       </div>
+
+      <Modal
+        open={infoOpen}
+        onClose={() => setInfoOpen(false)}
+        title="TechStore"
+      >
+        <p>
+          We ship electronics across Russia. Promotions and sales are listed
+          throughout the catalog. For order questions, please contact support.
+        </p>
+      </Modal>
     </header>
   );
 }
